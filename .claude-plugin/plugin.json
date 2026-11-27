@@ -1,0 +1,10 @@
+{
+  "name": "pr-walkthrough",
+  "version": "1.0.0",
+  "description": "Explain a GitHub pull request live in a browser with narration, captions and highlights. Read-only, free, local tools.",
+  "author": {
+    "name": "Shubham Chougale"
+  },
+  "license": "MIT",
+  "keywords": ["github", "pull-request", "code-review", "walkthrough", "narration", "playwright", "local"]
+}

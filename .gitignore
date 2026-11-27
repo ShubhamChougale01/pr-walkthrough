@@ -1,0 +1,16 @@
+.venv/
+output/
+__pycache__/
+node_modules/
+*.pptx
+!tests/fixtures/*.pptx
+*.pyc
+*_video/
+*.mp4
+*.mp3
+
+# pr-walkthrough: a saved GitHub login and PR content must never be committed
+.pr-walkthrough/
+pr_data.json
+pr_claims.md
+!tests/fixtures/pr/

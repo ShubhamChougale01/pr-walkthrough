@@ -1,0 +1,50 @@
+/* Styles for the walkthrough overlay. Lives in one shadow-DOM container, so GitHub's
+   own CSS cannot touch it and ours cannot touch GitHub. No remote resources. */
+:host { all: initial; }
+* { box-sizing: border-box; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+.layer { position: fixed; inset: 0; pointer-events: none; z-index: 2147483647; }
+
+/* highlight box */
+.hl { position: fixed; display: none; border: 3px solid #ffd33d; border-radius: 6px;
+      background: rgba(255, 211, 61, 0.16); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 211, 61, 0.55);
+      animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 0 10px rgba(255,211,61,.35); }
+                   50% { box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 0 22px rgba(255,211,61,.8); } }
+
+/* cursor */
+.cursor { position: fixed; left: 0; top: 0; width: 26px; height: 26px; display: none; will-change: transform;
+          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)); }
+
+/* captions */
+.caption { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(1100px, 90vw);
+           padding: 10px 20px; border-radius: 12px; background: rgba(13, 17, 23, 0.88); color: #fff;
+           font-size: 22px; line-height: 1.35; text-align: center; display: none;
+           -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.caption.empty, .caption.off { display: none; }
+
+/* cards */
+.card { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+        gap: 18px; padding: 8vh 8vw; text-align: center; color: #fff; pointer-events: auto;
+        background: linear-gradient(135deg, #1b1f2a 0%, #3a1a5c 100%); }
+.card.show { display: flex; }
+.card .kind { font-size: 16px; letter-spacing: 0.18em; text-transform: uppercase; color: #c9a3ff; }
+.card .title { font-size: 54px; font-weight: 700; line-height: 1.15; max-width: 1100px; }
+.card .line { font-size: 26px; color: #e6e1f0; max-width: 1000px; }
+
+/* toolbar: top right, fades when idle */
+.toolbar { position: fixed; top: 12px; right: 14px; display: flex; gap: 6px; padding: 6px 8px; border-radius: 10px;
+           background: rgba(13, 17, 23, 0.82); pointer-events: auto; opacity: 1; transition: opacity 0.4s; }
+.toolbar.idle { opacity: 0.12; }
+.toolbar:hover { opacity: 1; }
+.toolbar button { all: unset; cursor: pointer; min-width: 30px; height: 28px; padding: 0 8px; border-radius: 6px;
+                  color: #fff; font-size: 15px; line-height: 28px; text-align: center; }
+.toolbar button:hover { background: rgba(255, 255, 255, 0.18); }
+.toolbar button.on { background: rgba(255, 211, 61, 0.3); }
+.toolbar .progress { color: #c9d1d9; font-size: 13px; line-height: 28px; padding: 0 6px; }
+
+/* short message, for example the controls */
+.toast { position: fixed; top: 58px; right: 14px; max-width: 360px; padding: 10px 14px; border-radius: 10px;
+         background: rgba(13, 17, 23, 0.9); color: #fff; font-size: 14px; line-height: 1.4; display: none;
+         white-space: pre-line; }
+.toast.show { display: block; }

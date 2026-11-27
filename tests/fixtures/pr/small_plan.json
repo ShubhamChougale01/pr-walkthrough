@@ -1,0 +1,23 @@
+{
+  "pr": {"url": "https://github.com/acme/uploader/pull/123", "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+  "audience": "teammate",
+  "beats": [
+    {"id": 1, "kind": "card", "card": "title", "title": "Add retry to upload",
+     "lines": ["acme/uploader #123", "3 files, +43 -2"]},
+    {"id": 2, "kind": "page", "page": "description", "text_ref": "script:2",
+     "actions": [
+       {"at": "start", "type": "scroll_to", "target": {"section": "description"}},
+       {"at": "sentence:0", "type": "highlight", "target": {"section": "description"}}]},
+    {"id": 3, "kind": "page", "page": "files", "text_ref": "script:3",
+     "actions": [
+       {"at": "start", "type": "scroll_to", "target": {"file": "src/upload.py"}},
+       {"at": "sentence:0", "type": "cursor_to", "target": {"file": "src/upload.py", "lines": [43, 61], "side": "R"}},
+       {"at": "sentence:0", "type": "highlight", "target": {"file": "src/upload.py", "lines": [43, 61], "side": "R"}},
+       {"at": "sentence:1", "type": "clear_highlight"}]},
+    {"id": 4, "kind": "page", "page": "files", "text_ref": "script:4",
+     "actions": [
+       {"at": "start", "type": "scroll_to", "target": {"file": "tests/test_upload.py"}},
+       {"at": "sentence:0", "type": "highlight", "target": {"file": "tests/test_upload.py", "lines": [10, 30], "side": "R"}}]},
+    {"id": 5, "kind": "card", "card": "summary", "lines": ["Check the retry limit first", "3 files, +43 -2"]}
+  ]
+}

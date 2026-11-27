@@ -1,0 +1,14 @@
+{
+  "name": "pr-walkthrough",
+  "description": "A live, narrated, read-only walkthrough of a GitHub pull request.",
+  "owner": {
+    "name": "Shubham Chougale"
+  },
+  "plugins": [
+    {
+      "name": "pr-walkthrough",
+      "source": "./",
+      "description": "pr-walkthrough: a live, narrated, read-only walkthrough of a GitHub pull request in a Playwright browser. Free, local tools only."
+    }
+  ]
+}
