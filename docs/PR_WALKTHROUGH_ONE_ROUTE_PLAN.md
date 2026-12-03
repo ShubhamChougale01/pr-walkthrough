@@ -1,6 +1,6 @@
 # pr-walkthrough: one fast route (plan)
 
-Goal: a walkthrough for a manager, team lead or senior developer reviewing a PR. **One route, under 60 seconds spoken, fast to produce.** Replaces the three-audience flow of `PR_WALKTHROUGH_PLAN.md` for the skill's user-facing path. Plan only: nothing here is built yet.
+Goal: a walkthrough for a manager, team lead or senior developer reviewing a PR. **One route, under 60 seconds spoken, fast to produce.** Replaces the three-audience flow of `PR_WALKTHROUGH_PLAN.md` for the skill's user-facing path. **Status: implemented (v1.0.0).** Kept as design history; `SKILL.md` is the source of truth for current behaviour.
 
 ## Decisions (confirmed)
 | Topic | Decision |
@@ -22,14 +22,14 @@ Goal: a walkthrough for a manager, team lead or senior developer reviewing a PR.
 ## Work
 | Phase | What | Done when |
 |---|---|---|
-| 0. Measure | A timer around each step (fetch, scan, checks, audio, package, window start); a baseline run on PR #11 | Baseline numbers recorded; speed targets set from them |
+| 0. Measure | A timer around each step (fetch, scan, checks, audio, package, window start); a baseline run on a private PR | Baseline numbers recorded; speed targets set from them |
 | 1. One route | `audiences.md`: single profile (words 100-135, `max_seconds` 60, 3-5 beats, depth brief); `validate_plan.py` and `write_package.py` enforce 60 s and the word range as errors; remove audience arguments from the scripts and `SKILL.md` | Over-length plan or audio is refused; no audience parameter left |
 | 2. Fewer steps | `prepare` and `finish` commands; `scan_pr_risks.py --brief` (top 3 ranked, Coverage draft); remembered voice config; autoplay | A run is: link, approve, plays. About two questions instead of eight |
 | 3. Context optional | `fetch_context.py` off by default, `--deep` with parallel requests and a cap of about 8 files; "fit" wording when diff-only | Default run makes no extra file requests |
 | 4. Tests and docs | Replace three-audience tests with 60 s gate, word range, remembered-voice, brief-scan and prepare/finish tests; update `SKILL.md`, README, flow doc | Full suite passes; safety scan clean |
-| 5. Verify live | Re-run PR #11 (private) and one public PR; compare timings with the Phase 0 baseline | Spoken under 60 s; faster than baseline; checks pass |
+| 5. Verify live | Re-run the private PR and one public PR; compare timings with the Phase 0 baseline | Spoken under 60 s; faster than baseline; checks pass |
 
-## Phase 0 baseline (measured 2026-11-26, private PR #11, 24 files, +1895 -19, old stakeholder flow, Aria online voice)
+## Phase 0 baseline (measured 2026-11-26, a private PR, 24 files, +1895 -19, old stakeholder flow, Aria online voice)
 | Step | Seconds | Note |
 |---|---|---|
 | fetch (browser source, private) | 13.6 | public API 404 first, then browser profile |

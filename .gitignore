@@ -14,3 +14,17 @@ node_modules/
 pr_data.json
 pr_claims.md
 !tests/fixtures/pr/
+
+# never push: local secrets, caches, editor and Claude Code local settings
+.env
+.env.*
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+walkthrough/

@@ -1,6 +1,6 @@
 # pr-walkthrough Phase 0 spike notes
 
-Environment: Windows 11, Python 3.13, Playwright in the repo `.venv`, Chromium 159. Real PR: a private repo PR with 43 files, tested signed in.
+Environment: Windows 11, Python 3.13, Playwright in the repo `.venv`, Chromium 159. Real PR: a large private-repo PR (about 40 files), tested signed in.
 
 | # | Result | Notes |
 |---|---|---|

@@ -205,6 +205,17 @@ python -m pytest tests -q
 
 ---
 
+## Team Usage Guidelines
+
+- **Company or private code:** use the offline voice (`finish.py --engine pyttsx3`, remembered). The default online voice sends the narration text to Microsoft's speech service.
+- **Private repositories:** sign in once with `login.py`. The saved profile (`~/.pr-walkthrough/profile`) is like a password: never copy, commit or share it, and run `login.py --logout --yes` when you are done.
+- **Never commit or share `output/`:** it holds PR content, including private repos.
+- **Read-only:** do not change the player to click, type or send requests. Run `safety.py` and the tests before any change.
+- **Platforms:** developed on Windows 11; CI runs the unit tests on Windows, macOS and Linux (Python 3.10 and 3.13). The live browser player itself is only manually tested on Windows.
+- **Versions:** dependencies are pinned to compatible ranges in `skills/pr-walkthrough/requirements.txt`.
+
+---
+
 ## FAQ
 
 **Does it change anything on GitHub?**
