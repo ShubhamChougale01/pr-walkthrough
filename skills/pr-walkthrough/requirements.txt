@@ -1,3 +1,4 @@
-playwright
-edge-tts
-pyttsx3
+# Version ranges: compatible releases only, so a future major version cannot break a team install.
+playwright>=1.40,<2
+edge-tts>=6.1,<8
+pyttsx3>=2.90,<3
