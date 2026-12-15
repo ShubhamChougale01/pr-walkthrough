@@ -1,5 +1,7 @@
 # pr-walkthrough: Implementation Plan (new skill)
 
+> **Status: historical.** This is the original three-audience design, written as instructions for an agent. It was replaced by `PR_WALKTHROUGH_ONE_ROUTE_PLAN.md` and is kept only as design history. Do not follow it; read `skills/pr-walkthrough/SKILL.md` for current behaviour.
+
 A new skill `skills/pr-walkthrough/` in the existing `md-to-video` plugin repo.
 It opens a GitHub pull request in a Playwright browser window and **explains it live**: a narrator voice plays, captions show at the bottom, a visible cursor moves to each change and a box highlights it. **No video file is produced.** Each walkthrough is saved as a **replay package** so it can be played again without regenerating anything.
 
